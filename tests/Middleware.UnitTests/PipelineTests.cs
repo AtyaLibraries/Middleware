@@ -249,7 +249,7 @@ public sealed class PipelineTests
             app => app.Run(context =>
             {
                 carrier = CorrelationContext.Current;
-                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").LogInformation("hello");
+                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").Log(LogLevel.Information, 0, "hello", null, static (message, _) => message);
                 return Task.CompletedTask;
             }),
             services => services.AddLogging(b => b.AddProvider(logs)));
@@ -310,7 +310,7 @@ public sealed class PipelineTests
             app => app.Run(context =>
             {
                 activityTraceId = Activity.Current!.TraceId.ToString();
-                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").LogInformation("hello");
+                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").Log(LogLevel.Information, 0, "hello", null, static (message, _) => message);
                 return new Error("c", "m", kind: ErrorKind.Failure).ToHttpResult(context).ExecuteAsync(context);
             }),
             services => services.AddLogging(b =>
@@ -343,7 +343,7 @@ public sealed class PipelineTests
         using var host = await StartAsync(
             app => app.Run(context =>
             {
-                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").LogInformation("hello");
+                context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("test").Log(LogLevel.Information, 0, "hello", null, static (message, _) => message);
                 return Task.CompletedTask;
             }),
             services => services.AddLogging(b => b.AddProvider(logs)),
